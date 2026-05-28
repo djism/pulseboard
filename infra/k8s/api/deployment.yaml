@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pulseboard-api
+  namespace: default
+  labels:
+    app: pulseboard-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pulseboard-api
+  template:
+    metadata:
+      labels:
+        app: pulseboard-api
+    spec:
+      containers:
+        - name: api
+          image: pulseboard-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3001
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          envFrom:
+            - configMapRef:
+                name: pulseboard-api-config
+            - secretRef:
+                name: pulseboard-api-secrets
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 3001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3

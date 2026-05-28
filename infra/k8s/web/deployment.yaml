@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pulseboard-web
+  namespace: default
+  labels:
+    app: pulseboard-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pulseboard-web
+  template:
+    metadata:
+      labels:
+        app: pulseboard-web
+    spec:
+      containers:
+        - name: web
+          image: pulseboard-web:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: NEXT_PUBLIC_API_URL
+              value: "http://pulseboard-api:3001"

@@ -1,0 +1,60 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pulseboard
+  namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    # Required for WebSocket upgrades (ws:// on the same host)
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "upgrade";
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: pulseboard-api
+                port:
+                  number: 3001
+          - path: /docs
+            pathType: Prefix
+            backend:
+              service:
+                name: pulseboard-api
+                port:
+                  number: 3001
+          - path: /metrics
+            pathType: Prefix
+            backend:
+              service:
+                name: pulseboard-api
+                port:
+                  number: 3001
+          - path: /health
+            pathType: Prefix
+            backend:
+              service:
+                name: pulseboard-api
+                port:
+                  number: 3001
+          - path: /ready
+            pathType: Prefix
+            backend:
+              service:
+                name: pulseboard-api
+                port:
+                  number: 3001
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pulseboard-web
+                port:
+                  number: 3000
