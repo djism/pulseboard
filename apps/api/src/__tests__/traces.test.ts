@@ -16,8 +16,8 @@ jest.mock("../plugins/metrics", () => ({
 }));
 
 import Fastify from "fastify";
-import traces from "../routes/v1/traces";
-import { db } from "../lib/db";
+import traces from "../routes/v1/traces.js";
+import { db } from "../lib/db.js";
 
 const VALID_PAYLOAD = {
   model: "claude-sonnet-4-5",

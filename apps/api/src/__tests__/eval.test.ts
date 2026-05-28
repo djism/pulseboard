@@ -18,8 +18,8 @@ jest.mock("../plugins/metrics", () => ({
 }));
 
 import type { Run } from "@prisma/client";
-import { evaluateTrace } from "../lib/eval";
-import { db } from "../lib/db";
+import { evaluateTrace } from "../lib/eval.js";
+import { db } from "../lib/db.js";
 
 function makeRun(overrides: Partial<Run> = {}): Run {
   return {
